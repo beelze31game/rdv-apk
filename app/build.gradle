@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'fr.grandline.rdv'
+ compileSdk 35
+ defaultConfig { applicationId 'fr.grandline.rdv'; minSdk 23; targetSdk 34; versionCode 1; versionName '1.0' }
+ signingConfigs { release { storeFile file(System.getenv('RDV_KEYSTORE') ?: '../rdv.jks'); storePassword System.getenv('RDV_STORE_PASSWORD') ?: 'android'; keyAlias 'rdv'; keyPassword System.getenv('RDV_STORE_PASSWORD') ?: 'android' } }
+ buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+}
